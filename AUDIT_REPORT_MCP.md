@@ -96,6 +96,24 @@ The implemented tools cover the core lifecycle of the Genesis protocol:
 
 1.  **Type Sharing**: If the repositories remain separate, consider a shared package for the Zod schemas to ensure the client and server validation logic stays in sync.
 
+## 7. Dependency Security Remediation (2026-12-17)
+
+GitHub Dependabot alerts were enabled for the repository, then all open npm
+alerts were remediated by updating the dependency graph.
+
+- Upgraded `@modelcontextprotocol/sdk` to 1.32.2, `zod` to 4.6.7, `vitest` to
+  4.1.12, and `tsx` to 4.23.16.
+- Replaced `zod-to-json-schema` with Zod 4's native `z.toJSONSchema`, which
+  keeps tool schemas compatible with the upgraded runtime.
+- Added pnpm overrides for patched transitive releases of Hono, Vite,
+  body-parser, cross-spawn, fast-uri, ip-address, postcss, proxy-addr, qs,
+  source-map-js, stream-json, tinypool, and ws.
+- Regenerated `pnpm-lock.yaml` with pnpm 10.34.10 so workspace overrides are
+  honored.
+
+Evidence: `pnpm audit` reports no known vulnerabilities, `pnpm build` passes,
+and `pnpm test` passes all 32 tests.
+
 ## Conclusion
 
 The **Metaplex Genesis MCP** implementation is excellent. It demonstrates how to effectively bridge the gap between AI agents and Solana protocols. The code is clean, secure, and well-tested. It is ready for use as a reference implementation or production foundation.

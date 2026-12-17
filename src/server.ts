@@ -4,7 +4,7 @@ import {
   ListToolsRequestSchema,
   Tool,
 } from "@modelcontextprotocol/sdk/types.js";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 import { createUmiInstance } from "./services/metaplex.js";
 import { ToolName, ToolResult } from "./types/tools.js";
 import {
@@ -61,74 +61,74 @@ export const createServer = (rpcUrl: string = DEFAULT_RPC_URL) => {
     {
       name: ToolName.GET_GENESIS_ACCOUNT,
       description: "Fetch a Genesis account by its public key address",
-      inputSchema: zodToJsonSchema(GetGenesisAccountSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetGenesisAccountSchema) as ToolInput,
     },
     {
       name: ToolName.GET_GENESIS_ACCOUNT_BY_MINT,
       description: "Fetch a Genesis account by its base token mint address",
-      inputSchema: zodToJsonSchema(GetGenesisAccountByMintSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetGenesisAccountByMintSchema) as ToolInput,
     },
     {
       name: ToolName.GET_BONDING_CURVE,
       description: "Fetch a bonding curve bucket for a Genesis account",
-      inputSchema: zodToJsonSchema(GetBucketSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetBucketSchema) as ToolInput,
     },
     {
       name: ToolName.GET_LAUNCH_POOL,
       description: "Fetch a launch pool bucket for a Genesis account",
-      inputSchema: zodToJsonSchema(GetBucketSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetBucketSchema) as ToolInput,
     },
     {
       name: ToolName.GET_PRESALE,
       description: "Fetch a presale bucket for a Genesis account",
-      inputSchema: zodToJsonSchema(GetBucketSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetBucketSchema) as ToolInput,
     },
     {
       name: ToolName.GET_VAULT,
       description: "Fetch a vault bucket for a Genesis account",
-      inputSchema: zodToJsonSchema(GetBucketSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetBucketSchema) as ToolInput,
     },
     {
       name: ToolName.GET_LAUNCH_POOL_DEPOSIT,
       description: "Fetch a user's launch pool deposit",
-      inputSchema: zodToJsonSchema(GetDepositSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetDepositSchema) as ToolInput,
     },
     {
       name: ToolName.GET_PRESALE_DEPOSIT,
       description: "Fetch a user's presale deposit",
-      inputSchema: zodToJsonSchema(GetDepositSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetDepositSchema) as ToolInput,
     },
     {
       name: ToolName.GET_VAULT_DEPOSIT,
       description: "Fetch a user's vault deposit",
-      inputSchema: zodToJsonSchema(GetDepositSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetDepositSchema) as ToolInput,
     },
     {
       name: ToolName.GET_CURRENT_PRICE,
       description: "Get the current price on a bonding curve",
-      inputSchema: zodToJsonSchema(GetCurrentPriceSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetCurrentPriceSchema) as ToolInput,
     },
     {
       name: ToolName.GET_SWAP_QUOTE,
       description: "Get a swap quote including fees for a bonding curve trade",
-      inputSchema: zodToJsonSchema(GetSwapQuoteSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(GetSwapQuoteSchema) as ToolInput,
     },
     {
       name: ToolName.SWAP,
       description: "Create a swap transaction (returns base64 transaction)",
-      inputSchema: zodToJsonSchema(SwapSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(SwapSchema) as ToolInput,
     },
     {
       name: ToolName.LIST_GENESIS_ACCOUNTS,
       description:
         "List Genesis accounts, optionally filtered by authority or base mint",
-      inputSchema: zodToJsonSchema(ListGenesisAccountsSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(ListGenesisAccountsSchema) as ToolInput,
     },
     {
       name: ToolName.CREATE_GENESIS_ACCOUNT,
       description:
         "Create a transaction to initialize a new Genesis account (returns base64 transaction)",
-      inputSchema: zodToJsonSchema(CreateGenesisAccountSchema) as ToolInput,
+      inputSchema: z.toJSONSchema(CreateGenesisAccountSchema) as ToolInput,
     },
   ];
 
